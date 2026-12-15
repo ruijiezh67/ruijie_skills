@@ -24,7 +24,7 @@ Missing files are the most common failure, so when unsure whether something is n
 
 ## 3. Sanitize
 
-Go through `references/sanitize.md` before writing anything to the bundle: keys and tokens, `.env` files, absolute paths with usernames, private notes, internal hostnames, unpublished data the receiver shouldn't have. Replace rather than delete where it would break something (e.g. `.env` → `.env.example` with placeholders). Keep a list of what you changed; the user sees it in the report.
+Go through `references/sanitize.md` before writing anything to the bundle: keys and tokens, `.env` files, absolute paths with usernames, private notes, internal hostnames, unpublished data the receiver shouldn't have. Replace rather than delete where it would break something (e.g. `.env` → `.env.example` with placeholders). Keep a list of what you changed; the user sees it in the report. The secret, path and username checks are automated in step 5.
 
 ## 4. Write the bundle
 
@@ -44,9 +44,17 @@ Templates are in `references/bundle.md`. Three things make the difference:
 
 Write in the language the user chose; for "both", put English and Chinese in the same file, section by section.
 
-## 5. Cold-start test
+## 5. Check, then cold-start test
 
-Copy the bundle to a fresh temporary directory outside the project. Spawn a fresh subagent that sees only that directory and asks it to act as the receiver's agent: follow START_HERE.md, run the setup, confirm every referenced file is present or has a working fetch instruction, and run the acceptance commands. They may fail because the task isn't done yet, but they must *run* and fail for the expected reason. It must not do the task itself. It reports every point where it got stuck, guessed, or needed something not in the bundle.
+First run the deterministic check, passing the user's login and real name:
+
+```bash
+python3 scripts/check_bundle.py <task-slug>-brief --user <login> --user "<real name>"
+```
+
+It finds what a cold start would trip on, without spending a model run: missing or unlisted files, checksums that no longer match, files over 1 MB that should be a slice or manifest-only, file paths mentioned in BRIEF.md that the bundle lacks, acceptance criteria without a command or an expected output, a START_HERE.md without the paste-in prompt, and anything that must not leave the machine (secrets, `.env` and key files, `.git/` and caches, absolute paths with a username, the names you passed). Fix every error and rerun until it exits 0. Warnings are judgement calls: fix them or say in the report why not.
+
+Then copy the bundle to a fresh temporary directory outside the project. Spawn a fresh subagent that sees only that directory and asks it to act as the receiver's agent: follow START_HERE.md, run the setup, confirm every referenced file is present or has a working fetch instruction, and run the acceptance commands. They may fail because the task isn't done yet, but they must *run* and fail for the expected reason. It must not do the task itself. It reports every point where it got stuck, guessed, or needed something not in the bundle.
 
 Fix each gap in the bundle and retest with a new subagent, at most 2 rounds. If no subagent is available, walk through START_HERE.md yourself in the temp copy and say that the test was not independent.
 

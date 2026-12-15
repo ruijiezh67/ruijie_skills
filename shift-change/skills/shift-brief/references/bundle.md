@@ -11,7 +11,12 @@ Start from what the receiver will run, and walk outward:
 5. **What this session touched**: files read or edited while working on this part of the task. They often reveal a dependency that code-reading misses (a notes file, a hand-edited CSV).
 6. **Reference outputs**: expected results, baseline numbers or figures the receiver must match or beat.
 
-For each file decide include / link / regenerate / manifest-only. Rules of thumb: include text files under ~1 MB that the task needs; manifest-only for data over ~50 MB or anything with licensing or privacy limits; regenerate anything a single command rebuilds in minutes.
+For each file decide include / link / regenerate / manifest-only. Rules of thumb:
+
+- Include text files under ~1 MB that the task needs.
+- Anything larger: if the task reads only part of it (one split, the rows a predictions file covers, one column), include that slice instead, give the exact command that cut it in MANIFEST.md, and list the full file as manifest-only. Otherwise make it manifest-only with a location the receiver can actually reach. Include the whole file only when there is no such location, and say so in the manifest.
+- Manifest-only for anything with licensing or privacy limits, whatever its size.
+- Regenerate anything a single command rebuilds in minutes.
 
 Checksums: `python -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" FILE` (use `sha256sum` where available).
 

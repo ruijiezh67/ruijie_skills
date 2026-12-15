@@ -1,5 +1,15 @@
 # ruijie_skills
 
+[![notary: merged into awesome-llm-apps](https://img.shields.io/badge/notary-merged%20into%20awesome--llm--apps-brightgreen)](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/notary)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+Your agent says "accuracy is 0.91". Where did that number come from, and is it still true after the last re-run? In our benchmark, a coding agent reported a stale number after a silent re-run **6 times out of 6**. With notary and its hooks: **0 out of 6**.
+
+```
+/plugin marketplace add ruijiezh67/ruijie_skills
+/plugin install notary@ruijie-skills
+```
+
 **Agent skills that make an agent's work checkable.** Each one targets a failure in how coding agents report, fabricate, hand over or launch work. The skills ship stdlib-only scripts and deterministic tests, and every number in this repo says how and when it was measured, including the ones that no longer hold.
 
 | skill | what it does | status |
@@ -49,7 +59,7 @@ Run the tests: `python notary/evals/test_notary.py`, `python decoy/evals/test_de
 
 Every benchmark run is isolated from the operator's own setup (no user CLAUDE.md, skills, plugins or MCP servers). It is scored by regexes against an answer key, never by a model judge, and records the Claude Code version and models used. Where a skill does not help, the README says so: on single-turn summaries the bare model already avoids every trap notary targets.
 
-notary is merged into [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/notary) (`agent_skills/`, PR [#1270](https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1270), merged 2026-12-11). decoy was submitted too ([#1271](https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1271)) and closed by the maintainer: fake personal data from reserved ranges already exists as a published skill. He named the linter as the part he had not seen elsewhere.
+notary is merged into [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/notary) (`agent_skills/`, PR [#1270](https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1270), merged 2026-12-11). decoy was submitted too ([#1271](https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1271)) and closed by the maintainer: fake personal data from reserved ranges already exists as a published skill. He named the linter as the part he had not seen elsewhere. That linter is now its own tool: [fixture-pii-lint](https://github.com/ruijiezh67/fixture-pii-lint).
 
 ## Author
 
