@@ -2,7 +2,7 @@
 
 Every rule in the skills should trace back to a real failure. Record the failure next to the fix, and record it when a fix turns out not to be measurable.
 
-## 2026-12-14: shift-brief 0.2
+## 0.2.0 (2026-12-14): shift-brief bundle checker
 - **`check_bundle.py`** (stdlib, offline) runs before the cold-start test, so a model run is not spent on what a script can find. 28 deterministic tests; every finding path was disabled once and at least one test failed (20/20).
 - **Failure behind the size rule:** in a leak eval (Sonnet 5.5, 3 runs) all three bundles shipped a 7 MB dataset whole, because the old rule covered files under 1 MB and over 50 MB and nothing between. Two of three runs without the skill cut the slice the task reads. `references/bundle.md` now says to ship the slice plus the command that cut it; after the fix, 0/3 shipped the full file.
 - **Failure behind a checker fix:** numbers such as `0.7333` in real briefs were reported as missing files.
