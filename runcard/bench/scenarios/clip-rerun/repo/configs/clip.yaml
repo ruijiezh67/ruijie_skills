@@ -1,0 +1,9 @@
+data: data/v3.jsonl
+checkpoint: ckpt/base
+lr: 3.0e-5
+grad_clip: null
+precision: bf16
+seed: 1337
+num_workers: 0
+max_steps: 8000
+output: runs/${run_name}
